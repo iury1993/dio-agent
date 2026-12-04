@@ -1,177 +1,101 @@
-# 🤖 DIO Agent
+# 🧩 Como criar uma Skill
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+As Skills são instruções especializadas que permitem ao DIO Agent executar tarefas de maneira estruturada.
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar sua carreira.
+Cada Skill possui um arquivo `SKILL.md`, responsável por orientar o comportamento do agente em uma atividade específica.
 
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, seu mentor está pronto para usar.
+## 📁 Estrutura de uma Skill
 
----
+Cada Skill deve ficar em sua própria pasta dentro de `skills/`.
 
-## ✨ Três palavras para começar
+Exemplo:
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um agente vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+```text
+skills/
+└── vulnerability-analysis/
+    ├── SKILL.md
+    └── README.md
+```
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+- `SKILL.md`: contém as instruções que o agente deve seguir.
+- `README.md`: explica aos estudantes o objetivo e a utilização da Skill.
 
----
+## 🛠️ Como criar uma nova Skill
 
-## 🚀 Comece em 3 passos
+### 1. Crie uma pasta
 
-### 1️⃣ Instale um harness
+Escolha um nome simples, em letras minúsculas e separado por hífens.
 
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona.
-
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
-
-### 2️⃣ Baixe o DIO Agent e abra no harness
-
-Com Git:
+Exemplo:
 
 ```bash
-git clone https://github.com/digitalinnovationone/dio-agent.git
+mkdir -p skills/minha-skill
 ```
 
-Depois, abra a pasta do projeto no harness escolhido.
+### 2. Crie o arquivo SKILL.md
 
-### 3️⃣ Converse
+Toda Skill deve começar com os campos `name` e `description`.
 
-Fale naturalmente, com suas próprias palavras. O agente identifica a necessidade e utiliza as instruções e Skills correspondentes.
+Exemplo:
 
+```yaml
 ---
-
-## 🧩 As Skills do agente
-
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses." |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Ajuda a resolver desafios sem entregar respostas prontas | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Pesquisa informações atuais e apresenta fontes | "Qual a versão estável do Python hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Avalia portfólios e projetos do GitHub | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda a escolher o próximo passo na carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
-| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Identifica, avalia e orienta a correção de vulnerabilidades em aplicações e infraestruturas | "Analise este código e identifique possíveis vulnerabilidades." |
-
+name: minha-skill
+description: Descreve quando o agente deve utilizar esta habilidade.
 ---
-
-## 🔐 Especialização em Segurança da Informação
-
-O DIO Agent também possui conhecimentos e habilidades voltados para Segurança da Informação, incluindo:
-
-- Fundamentos de Segurança da Informação.
-- Tríade CIA.
-- Análise de vulnerabilidades.
-- SQL Injection.
-- Segurança de aplicações (AppSec).
-- Avaliação de riscos e severidade.
-- Recomendações de correção.
-- Referências técnicas como OWASP, CWE e CVE.
-
-Seu objetivo é ajudar o estudante a compreender vulnerabilidades, desenvolver raciocínio técnico e aprender práticas de segurança defensiva.
-
-Os testes devem ser realizados somente em ambientes próprios, autorizados ou de laboratório.
-
----
-
-## 📝 Modelos de prompt
-
-**🗺️ Plano de estudos**
-
-```text
-Quero montar um plano de estudos.
-- Meu objetivo:
-- Meu nível atual:
-- Tempo disponível:
 ```
 
-**🔓 Destravar desafio**
+Depois, adicione as instruções que o agente deverá seguir.
 
-```text
-Estou travado em um desafio da DIO.
-- O que o desafio pede:
-- Onde estou com dificuldade:
-- Meu código:
-Me ajude a resolver sem entregar a resposta pronta.
-```
+### 3. Crie o README.md
 
-**💡 Explicar conceito**
+Explique:
+- O objetivo da Skill.
+- Quando ela deve ser utilizada.
+- Como funciona.
+- Exemplos de solicitações.
 
-```text
-Me explique o conceito de [assunto].
-Meu nível: iniciante.
-Utilize exemplos práticos.
-```
+### 4. Registre a Skill no AGENTS.md
 
-**🔐 Análise de vulnerabilidades**
+Adicione uma linha na tabela de Skills disponíveis, informando:
+- Nome da Skill.
+- Quando deve ser utilizada.
+- Caminho do arquivo `SKILL.md`.
 
-```text
-Quero analisar uma aplicação em busca de vulnerabilidades.
+### 5. Teste a Skill
 
-- Ambiente: laboratório autorizado.
-- Tecnologia: Python e SQLite.
-- Objetivo: identificar possíveis falhas.
-- Quero entender os riscos e como corrigir.
-```
+Converse com o agente utilizando uma solicitação relacionada à habilidade criada.
 
----
+Verifique se ele:
+- Identifica corretamente a necessidade.
+- Segue as instruções definidas.
+- Solicita informações quando necessário.
+- Apresenta respostas coerentes.
+- Respeita as limitações e regras de segurança.
 
-## 🔄 Mantenha o DIO Agent atualizado
+## 🔐 Exemplo: Análise de vulnerabilidades
 
-Se você utilizou Git, execute:
+Este projeto possui uma Skill especializada em Segurança da Informação:
 
-```bash
-git pull
-```
+`vulnerability-analysis/SKILL.md`
 
----
+Ela orienta o agente a:
+- Compreender o ambiente e a autorização para testes.
+- Identificar possíveis vulnerabilidades.
+- Avaliar impacto, probabilidade e severidade.
+- Relacionar referências técnicas.
+- Recomendar correções.
+- Validar as medidas implementadas.
 
-## 🗂️ Estrutura do projeto
+Os testes devem ocorrer somente em ambientes próprios, autorizados ou de laboratório.
 
-```text
-dio-agent/
-├── README.md
-├── AGENTS.md
-├── CLAUDE.md
-├── app.py
-├── agent/
-│   ├── persona.md
-│   └── knowledge/
-│       ├── dio-platform.md
-│       ├── learning-experiences.md
-│       └── security-basics.md
-├── skills/
-│   ├── study-plan/
-│   ├── unblock-challenge/
-│   ├── explain-concept/
-│   ├── web-search/
-│   ├── portfolio-review/
-│   ├── ai-builder-path/
-│   └── vulnerability-analysis/
-└── docs/
-    ├── glossary.md
-    └── youcom-mcp.md
-```
+## 📚 Boas práticas
 
----
+- Utilize instruções claras e objetivas.
+- Organize as tarefas em etapas.
+- Não presuma informações que não foram fornecidas.
+- Diferencie evidências de hipóteses.
+- Priorize segurança e aprendizado.
+- Teste a Skill antes de considerá-la concluída.
 
-## 🤝 Contribua
-
-Tem uma ideia de Skill? Consulte [como criar uma Skill](skills/README.md).
-
----
-
-## 💬 Sobre este projeto
-
-O DIO Agent foi criado para acompanhar estudantes em seus Bootcamps e Formações da DIO.
-
-A proposta é unir inteligência artificial, aprendizado prático e orientação técnica para ajudar cada estudante a desenvolver suas habilidades.
-
-Bons estudos! 🚀
+Uma boa Skill não é apenas um conjunto de respostas prontas: ela define um processo para ajudar o agente a resolver problemas de maneira consistente.
