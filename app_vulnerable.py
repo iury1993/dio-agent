@@ -1,8 +1,10 @@
 import sqlite3
 import sys
 
+
 def conectar():
     return sqlite3.connect("usuarios.db")
+
 
 def criar_usuario():
     conexao = conectar()
@@ -27,18 +29,23 @@ def criar_usuario():
     conexao.commit()
     conexao.close()
 
+
 def login(usuario, senha):
     conexao = conectar()
     cursor = conexao.cursor()
 
-    cursor.execute("""
+    query = f"""
         SELECT * FROM usuarios
-        WHERE usuario = ? AND senha = ?
-    """, (usuario, senha))
+        WHERE usuario = '{usuario}' AND senha = '{senha}'
+    """
+
+    cursor.execute(query)
+
     resultado = cursor.fetchone()
     conexao.close()
 
     return resultado
+
 
 if __name__ == "__main__":
     criar_usuario()
